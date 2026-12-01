@@ -1,0 +1,7 @@
+Test_Name,Result,Unit,Reference_Range
+WBC,45.2,10^3/uL,4.5-11.0
+Blasts %,28.0,%,0.0-0.0
+Platelets,32.0,10^3/uL,150-450
+IL-15,18.4,pg/mL,0.0-5.0
+FLT3-ITD,1.0,VAF,Negative
+TP53,1.0,VAF,Wild-Type

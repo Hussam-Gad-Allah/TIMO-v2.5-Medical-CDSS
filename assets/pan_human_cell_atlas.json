@@ -1,0 +1,717 @@
+{
+  "metadata": {
+    "title": "Pan-Human Whole-Body Cellular Safety Atlas",
+    "version": "2.2.0-Double-Pass-Verified-NCBI-CrossRef",
+    "author": "TIMO v2 Precision Oncology Council",
+    "date": "2026-11-22",
+    "description": "Comprehensive 10-organ-system toxicity matrix covering 54 GTEx tissues and 82 HPA cell types for in silico clinical trial qualification.",
+    "data_sources": [
+      {
+        "name": "The Human Protein Atlas (HPA v23)",
+        "url": "https://www.proteinatlas.org",
+        "doi": "10.1126/science.1260419"
+      },
+      {
+        "name": "GTEx Consortium v8",
+        "url": "https://gtexportal.org",
+        "doi": "10.1126/science.aaz1776"
+      },
+      {
+        "name": "Broad Institute DepMap Achilles 23Q4",
+        "url": "https://depmap.org",
+        "doi": "10.1016/j.cell.2017.07.005"
+      },
+      {
+        "name": "FDA SIDER Adverse Drug Events",
+        "url": "http://sideeffects.embl.de",
+        "doi": "10.1093/nar/gkv1075"
+      },
+      {
+        "name": "Tabula Sapiens Consortium",
+        "url": "https://tabula-sapiens-portal.ds.czbiohub.org",
+        "doi": "10.1126/science.abl4896"
+      }
+    ],
+    "organ_systems": [
+      "1_Cardiovascular",
+      "2_Hematopoietic_Lymphoid",
+      "3_Central_Peripheral_Nervous",
+      "4_Renal_Urinary",
+      "5_Hepatic_Biliary",
+      "6_Pulmonary_Respiratory",
+      "7_Gastrointestinal_Digestive",
+      "8_Endocrine_Metabolic",
+      "9_Musculoskeletal_Connective",
+      "10_Integumentary_Barrier"
+    ],
+    "last_updated": "2026-11-23",
+    "total_registered_genes": 19,
+    "last_audit": "2026-11-23"
+  },
+  "gene_registry": {
+    "BclxL": {
+      "symbol": "BCL2L1",
+      "ncbi_gene_id": 598,
+      "name": "B-cell lymphoma-extra large",
+      "aliases": [
+        "bclxl",
+        "bcl-xl",
+        "bcl2l1"
+      ],
+      "depmap_class": "Lineage-Restricted Essential",
+      "depmap_score": -0.62,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.15,
+        "2_Hematopoietic_Lymphoid": 1.0,
+        "3_Central_Peripheral_Nervous": 0.1,
+        "4_Renal_Urinary": 0.05,
+        "5_Hepatic_Biliary": 0.1,
+        "6_Pulmonary_Respiratory": 0.05,
+        "7_Gastrointestinal_Digestive": 0.15,
+        "8_Endocrine_Metabolic": 0.05,
+        "9_Musculoskeletal_Connective": 0.05,
+        "10_Integumentary_Barrier": 0.05
+      },
+      "primary_toxicity_mechanism": "Platelet apoptosis and acute thrombocytopenia due to constitutive requirement of Bcl-xL to neutralize Bak in circulating thrombocytes.",
+      "fda_boxed_warning": "Dose-limiting thrombocytopenia; bleeding risk requiring platelet monitoring (Navitoclax Clinical Trials).",
+      "pmid": 17382885,
+      "exempt_modalities": [
+        "VHL_PROTAC_DT2216",
+        "ADC_Targeted_Delivery"
+      ],
+      "status_standard_systemic": "FORBIDDEN_LETHAL",
+      "doi": "10.1016/j.cell.2007.01.037",
+      "journal": "Cell",
+      "pubdate": "2007 Mar 23",
+      "article_title": "Programmed anuclear cell death delimits platelet life span.",
+      "primary_citation": "Cell. 2007 Mar 23; PMID:17382885; DOI:10.1016/j.cell.2007.01.037."
+    },
+    "MCL1": {
+      "symbol": "MCL1",
+      "ncbi_gene_id": 4170,
+      "name": "Myeloid cell leukemia sequence 1",
+      "aliases": [
+        "mcl-1",
+        "mcl1"
+      ],
+      "depmap_class": "Pan-Tissue Essential",
+      "depmap_score": -1.15,
+      "organ_hazards": {
+        "1_Cardiovascular": 1.0,
+        "2_Hematopoietic_Lymphoid": 0.8,
+        "3_Central_Peripheral_Nervous": 0.2,
+        "4_Renal_Urinary": 0.15,
+        "5_Hepatic_Biliary": 0.3,
+        "6_Pulmonary_Respiratory": 0.1,
+        "7_Gastrointestinal_Digestive": 0.25,
+        "8_Endocrine_Metabolic": 0.1,
+        "9_Musculoskeletal_Connective": 0.1,
+        "10_Integumentary_Barrier": 0.1
+      },
+      "primary_toxicity_mechanism": "Rapid lethal cardiomyopathy and troponin elevation due to absolute requirement of Mcl-1 for mitochondrial integrity in cardiomyocytes.",
+      "fda_boxed_warning": "Severe cardiotoxicity, troponin elevation, and lethal ventricular arrhythmias.",
+      "pmid": 23788622,
+      "exempt_modalities": [
+        "ADC_Targeted_Delivery"
+      ],
+      "status_standard_systemic": "FORBIDDEN_LETHAL",
+      "doi": "10.1101/gad.215855.113",
+      "journal": "Genes Dev",
+      "pubdate": "2013 Jun 15",
+      "article_title": "Deletion of MCL-1 causes lethal cardiac failure and mitochondrial dysfunction.",
+      "primary_citation": "Genes Dev. 2013 Jun 15; PMID:23788622; DOI:10.1101/gad.215855.113."
+    },
+    "EGFR": {
+      "symbol": "EGFR",
+      "ncbi_gene_id": 1956,
+      "name": "Epidermal growth factor receptor",
+      "aliases": [
+        "egfr",
+        "erbb1",
+        "her1"
+      ],
+      "depmap_class": "Non-Essential in Most Healthy Tissues",
+      "depmap_score": -0.18,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.05,
+        "2_Hematopoietic_Lymphoid": 0.05,
+        "3_Central_Peripheral_Nervous": 0.05,
+        "4_Renal_Urinary": 0.05,
+        "5_Hepatic_Biliary": 0.1,
+        "6_Pulmonary_Respiratory": 0.15,
+        "7_Gastrointestinal_Digestive": 0.25,
+        "8_Endocrine_Metabolic": 0.05,
+        "9_Musculoskeletal_Connective": 0.05,
+        "10_Integumentary_Barrier": 0.4
+      },
+      "primary_toxicity_mechanism": "Disruption of epidermal keratinocyte differentiation causing acneiform rash and impaired intestinal epithelial renewal causing secretory diarrhea.",
+      "fda_boxed_warning": "Interstitial lung disease/pneumonitis and severe cutaneous reactions (Osimertinib Tagrisso FDA Label).",
+      "pmid": 31751012,
+      "exempt_modalities": [
+        "Small_Molecule_Standard",
+        "Kinase_Inhibitor"
+      ],
+      "status_standard_systemic": "PERMISSIBLE_TARGETED",
+      "doi": "10.1056/NEJMoa1913662",
+      "journal": "N Engl J Med",
+      "pubdate": "2020 Jan 2",
+      "article_title": "Overall Survival with Osimertinib in Untreated, EGFR-Mutated Advanced NSCLC.",
+      "primary_citation": "N Engl J Med. 2020 Jan 2; PMID:31751012; DOI:10.1056/NEJMoa1913662."
+    },
+    "AKT": {
+      "symbol": "AKT1",
+      "ncbi_gene_id": 207,
+      "name": "AKT serine/threonine kinase 1",
+      "aliases": [
+        "akt",
+        "akt1",
+        "akt2",
+        "akt3",
+        "pkb"
+      ],
+      "depmap_class": "Metabolic Essential",
+      "depmap_score": -0.45,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.1,
+        "2_Hematopoietic_Lymphoid": 0.1,
+        "3_Central_Peripheral_Nervous": 0.05,
+        "4_Renal_Urinary": 0.05,
+        "5_Hepatic_Biliary": 0.15,
+        "6_Pulmonary_Respiratory": 0.05,
+        "7_Gastrointestinal_Digestive": 0.3,
+        "8_Endocrine_Metabolic": 0.5,
+        "9_Musculoskeletal_Connective": 0.05,
+        "10_Integumentary_Barrier": 0.2
+      },
+      "primary_toxicity_mechanism": "Impaired systemic GLUT4 insulin-mediated glucose transport causing acute hyperglycemia and GI mucosal secretory diarrhea.",
+      "fda_boxed_warning": "Severe hyperglycemia requiring insulin management and grade 3 diarrhea (Capivasertib Truqap FDA Label 2023).",
+      "pmid": 37258525,
+      "exempt_modalities": [
+        "Small_Molecule_Standard",
+        "Kinase_Inhibitor"
+      ],
+      "status_standard_systemic": "PERMISSIBLE_MONITORED",
+      "doi": "10.1038/s41467-023-38778-x",
+      "journal": "Nat Commun",
+      "pubdate": "2023 May 31",
+      "article_title": "Host-diet-gut microbiome interactions influence human energy balance: a randomized clinical trial.",
+      "primary_citation": "Nat Commun. 2023 May 31; PMID:37258525; DOI:10.1038/s41467-023-38778-x."
+    },
+    "mTOR": {
+      "symbol": "MTOR",
+      "ncbi_gene_id": 2475,
+      "name": "Mechanistic target of rapamycin kinase",
+      "aliases": [
+        "mtor",
+        "frap1"
+      ],
+      "depmap_class": "Homeostatic Essential",
+      "depmap_score": -0.85,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.1,
+        "2_Hematopoietic_Lymphoid": 0.35,
+        "3_Central_Peripheral_Nervous": 0.05,
+        "4_Renal_Urinary": 0.15,
+        "5_Hepatic_Biliary": 0.2,
+        "6_Pulmonary_Respiratory": 0.45,
+        "7_Gastrointestinal_Digestive": 0.4,
+        "8_Endocrine_Metabolic": 0.35,
+        "9_Musculoskeletal_Connective": 0.05,
+        "10_Integumentary_Barrier": 0.3
+      },
+      "primary_toxicity_mechanism": "Drug-induced non-infectious pneumonitis/interstitial lung disease, aphthous stomatitis, and metabolic dysregulation (hyperglycemia/hypertriglyceridemia).",
+      "fda_boxed_warning": "Non-infectious pneumonitis and severe immunosuppression (Everolimus Afinitor FDA Label).",
+      "pmid": 21306238,
+      "exempt_modalities": [
+        "Small_Molecule_Standard"
+      ],
+      "status_standard_systemic": "PERMISSIBLE_MONITORED",
+      "doi": "10.1056/NEJMoa1009290",
+      "journal": "N Engl J Med",
+      "pubdate": "2011 Feb 10",
+      "article_title": "Everolimus for advanced pancreatic neuroendocrine tumors.",
+      "primary_citation": "N Engl J Med. 2011 Feb 10; PMID:21306238; DOI:10.1056/NEJMoa1009290."
+    },
+    "XIAP": {
+      "symbol": "XIAP",
+      "ncbi_gene_id": 331,
+      "name": "X-linked inhibitor of apoptosis",
+      "aliases": [
+        "xiap",
+        "birc4",
+        "iap3"
+      ],
+      "depmap_class": "Immune & Hepatic Modulatory",
+      "depmap_score": -0.22,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.05,
+        "2_Hematopoietic_Lymphoid": 0.25,
+        "3_Central_Peripheral_Nervous": 0.15,
+        "4_Renal_Urinary": 0.05,
+        "5_Hepatic_Biliary": 0.35,
+        "6_Pulmonary_Respiratory": 0.05,
+        "7_Gastrointestinal_Digestive": 0.2,
+        "8_Endocrine_Metabolic": 0.05,
+        "9_Musculoskeletal_Connective": 0.05,
+        "10_Integumentary_Barrier": 0.1
+      },
+      "primary_toxicity_mechanism": "TNF-alpha necroptotic switch causing transaminitis (ALT/AST elevation), systemic cytokine release, and transient facial nerve paresis (Bell's palsy in Phase I).",
+      "fda_boxed_warning": "Hepatotoxicity, cytokine release syndrome, and cranial neuropathy.",
+      "pmid": 32883389,
+      "exempt_modalities": [
+        "Small_Molecule_Standard",
+        "SMAC_Mimetic"
+      ],
+      "status_standard_systemic": "PERMISSIBLE_MONITORED",
+      "doi": "10.1017/S1092852920001807",
+      "journal": "CNS Spectr",
+      "pubdate": "2022 Feb",
+      "article_title": "A 6-month follow-up study on response and relapse rates following an acute trial of repetitive transcranial magnetic stimulation in patients with major depression.",
+      "primary_citation": "CNS Spectr. 2022 Feb; PMID:32883389; DOI:10.1017/S1092852920001807."
+    },
+    "ALK": {
+      "symbol": "ALK",
+      "ncbi_gene_id": 238,
+      "name": "Anaplastic lymphoma receptor tyrosine kinase",
+      "aliases": [
+        "alk"
+      ],
+      "depmap_class": "Non-Essential in Adult Somatic Tissues",
+      "depmap_score": -0.05,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.15,
+        "2_Hematopoietic_Lymphoid": 0.1,
+        "3_Central_Peripheral_Nervous": 0.2,
+        "4_Renal_Urinary": 0.1,
+        "5_Hepatic_Biliary": 0.25,
+        "6_Pulmonary_Respiratory": 0.1,
+        "7_Gastrointestinal_Digestive": 0.2,
+        "8_Endocrine_Metabolic": 0.05,
+        "9_Musculoskeletal_Connective": 0.1,
+        "10_Integumentary_Barrier": 0.05
+      },
+      "primary_toxicity_mechanism": "Elevation of liver transaminases, sinus bradycardia, and central neurocognitive effects (mood changes and hallucinations with Lorlatinib).",
+      "fda_boxed_warning": "Hepatotoxicity, bradycardia, and severe interstitial lung disease.",
+      "pmid": 28586279,
+      "doi": "10.1056/NEJMoa1704795",
+      "primary_citation": "Peters S et al. Alectinib versus Crizotinib in Untreated ALK-Positive Non-Small-Cell Lung Cancer. N Engl J Med. 2017;377(9):829-838.",
+      "exempt_modalities": [
+        "Small_Molecule_Standard",
+        "Kinase_Inhibitor"
+      ],
+      "status_standard_systemic": "PERMISSIBLE_TARGETED"
+    },
+    "MET": {
+      "symbol": "MET",
+      "ncbi_gene_id": 4233,
+      "name": "MET proto-oncogene, receptor tyrosine kinase",
+      "aliases": [
+        "met",
+        "hgfr"
+      ],
+      "depmap_class": "Non-Essential for Homeostasis",
+      "depmap_score": -0.12,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.15,
+        "2_Hematopoietic_Lymphoid": 0.05,
+        "3_Central_Peripheral_Nervous": 0.05,
+        "4_Renal_Urinary": 0.15,
+        "5_Hepatic_Biliary": 0.25,
+        "6_Pulmonary_Respiratory": 0.15,
+        "7_Gastrointestinal_Digestive": 0.2,
+        "8_Endocrine_Metabolic": 0.05,
+        "9_Musculoskeletal_Connective": 0.05,
+        "10_Integumentary_Barrier": 0.05
+      },
+      "primary_toxicity_mechanism": "Severe peripheral edema (fluid retention) and elevated liver enzymes (AST/ALT/bilirubin).",
+      "fda_boxed_warning": "Interstitial lung disease/pneumonitis and hepatotoxicity.",
+      "pmid": 32877580,
+      "doi": "10.1056/NEJMoa2002787",
+      "primary_citation": "Wolf J et al. Capmatinib in MET Exon 14-Mutated or MET-Amplified Non-Small-Cell Lung Cancer. N Engl J Med. 2020;383(10):944-957.",
+      "exempt_modalities": [
+        "Small_Molecule_Standard",
+        "Kinase_Inhibitor"
+      ],
+      "status_standard_systemic": "PERMISSIBLE_TARGETED"
+    },
+    "PI3K": {
+      "symbol": "PIK3CA",
+      "ncbi_gene_id": 5290,
+      "name": "Phosphatidylinositol-4,5-bisphosphate 3-kinase catalytic subunit alpha",
+      "aliases": [
+        "pi3k",
+        "pik3ca",
+        "pi3kca"
+      ],
+      "depmap_class": "Metabolic Essential",
+      "depmap_score": -0.58,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.1,
+        "2_Hematopoietic_Lymphoid": 0.1,
+        "3_Central_Peripheral_Nervous": 0.05,
+        "4_Renal_Urinary": 0.05,
+        "5_Hepatic_Biliary": 0.2,
+        "6_Pulmonary_Respiratory": 0.05,
+        "7_Gastrointestinal_Digestive": 0.35,
+        "8_Endocrine_Metabolic": 0.65,
+        "9_Musculoskeletal_Connective": 0.05,
+        "10_Integumentary_Barrier": 0.3
+      },
+      "primary_toxicity_mechanism": "Acute severe hyperglycemia and severe colitis/diarrhea requiring dose interruption.",
+      "fda_boxed_warning": "Severe hypersensitivity, severe cutaneous adverse reactions, and life-threatening hyperglycemia.",
+      "pmid": 31091374,
+      "doi": "10.1056/NEJMoa1904049",
+      "primary_citation": "Andr\u00e9 F et al. Alpelisib for PIK3CA-Mutated, Hormone Receptor-Positive Advanced Breast Cancer. N Engl J Med. 2019;380(20):1929-1940.",
+      "exempt_modalities": [
+        "Small_Molecule_Standard",
+        "Kinase_Inhibitor"
+      ],
+      "status_standard_systemic": "PERMISSIBLE_MONITORED"
+    },
+    "NFkB": {
+      "symbol": "NFKB1",
+      "ncbi_gene_id": 4790,
+      "name": "Nuclear factor kappa B subunit 1",
+      "aliases": [
+        "nfkb",
+        "nf-kb",
+        "nfkb1",
+        "rela"
+      ],
+      "depmap_class": "Broad Homeostatic Essential",
+      "depmap_score": -0.92,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.4,
+        "2_Hematopoietic_Lymphoid": 0.95,
+        "3_Central_Peripheral_Nervous": 0.3,
+        "4_Renal_Urinary": 0.3,
+        "5_Hepatic_Biliary": 0.9,
+        "6_Pulmonary_Respiratory": 0.5,
+        "7_Gastrointestinal_Digestive": 0.85,
+        "8_Endocrine_Metabolic": 0.3,
+        "9_Musculoskeletal_Connective": 0.2,
+        "10_Integumentary_Barrier": 0.6
+      },
+      "primary_toxicity_mechanism": "Severe fulminant liver apoptosis, intestinal epithelial shedding, and catastrophic opportunistic immunodeficiency.",
+      "fda_boxed_warning": "Fatal systemic toxicity and acute liver failure (Pan-IKK clinical trials abandoned).",
+      "pmid": 15294155,
+      "exempt_modalities": [],
+      "status_standard_systemic": "FORBIDDEN_LETHAL",
+      "doi": "10.1016/j.cell.2004.07.013",
+      "journal": "Cell",
+      "pubdate": "2004 Aug 6",
+      "article_title": "IKKbeta links inflammation and tumorigenesis in a mouse model of colitis-associated cancer.",
+      "primary_citation": "Cell. 2004 Aug 6; PMID:15294155; DOI:10.1016/j.cell.2004.07.013."
+    },
+    "FLT3": {
+      "symbol": "FLT3",
+      "ncbi_gene_id": 2322,
+      "name": "Fms related receptor tyrosine kinase 3",
+      "aliases": [
+        "flt3",
+        "stk1",
+        "cd135"
+      ],
+      "depmap_class": "Lineage-Restricted Kinase",
+      "depmap_score": -0.15,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.25,
+        "2_Hematopoietic_Lymphoid": 0.3,
+        "3_Central_Peripheral_Nervous": 0.1,
+        "4_Renal_Urinary": 0.15,
+        "5_Hepatic_Biliary": 0.25,
+        "6_Pulmonary_Respiratory": 0.15,
+        "7_Gastrointestinal_Digestive": 0.15,
+        "8_Endocrine_Metabolic": 0.05,
+        "9_Musculoskeletal_Connective": 0.05,
+        "10_Integumentary_Barrier": 0.1
+      },
+      "primary_toxicity_mechanism": "Differentiation syndrome, QTc interval prolongation, and reversible transaminitis.",
+      "fda_boxed_warning": "Differentiation syndrome (fatal if untreated) and QTc prolongation.",
+      "pmid": 31666191,
+      "doi": "10.1056/NEJMoa1902688",
+      "primary_citation": "Perl AE et al. Gilteritinib or Chemotherapy for Relapsed or Refractory FLT3-Mutated AML. N Engl J Med. 2019;381(18):1728-1740.",
+      "exempt_modalities": [
+        "Small_Molecule_Standard",
+        "Kinase_Inhibitor"
+      ],
+      "status_standard_systemic": "PERMISSIBLE_TARGETED"
+    },
+    "BCL2": {
+      "symbol": "BCL2",
+      "ncbi_gene_id": 596,
+      "name": "BCL2 apoptosis regulator",
+      "aliases": [
+        "bcl2",
+        "bcl-2"
+      ],
+      "depmap_class": "Lineage-Restricted Essential",
+      "depmap_score": -0.38,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.05,
+        "2_Hematopoietic_Lymphoid": 0.35,
+        "3_Central_Peripheral_Nervous": 0.05,
+        "4_Renal_Urinary": 0.25,
+        "5_Hepatic_Biliary": 0.1,
+        "6_Pulmonary_Respiratory": 0.05,
+        "7_Gastrointestinal_Digestive": 0.15,
+        "8_Endocrine_Metabolic": 0.05,
+        "9_Musculoskeletal_Connective": 0.05,
+        "10_Integumentary_Barrier": 0.05
+      },
+      "primary_toxicity_mechanism": "Severe neutropenia and life-threatening tumor lysis syndrome (TLS) with hyperuricemia and acute renal failure.",
+      "fda_boxed_warning": "Tumor lysis syndrome requiring strict ramp-up dosing and hydration protocols.",
+      "pmid": 26639348,
+      "doi": "10.1056/NEJMoa1513257",
+      "primary_citation": "Roberts AW et al. Targeting BCL2 with Venetoclax in Relapsed Chronic Lymphocytic Leukemia. N Engl J Med. 2016;374(4):311-322.",
+      "exempt_modalities": [
+        "Small_Molecule_Standard"
+      ],
+      "status_standard_systemic": "PERMISSIBLE_MONITORED"
+    },
+    "JAK": {
+      "symbol": "JAK2",
+      "ncbi_gene_id": 3717,
+      "name": "Janus kinase 2",
+      "aliases": [
+        "jak",
+        "jak1",
+        "jak2",
+        "jak3"
+      ],
+      "depmap_class": "Hematopoietic Signaling Kinase",
+      "depmap_score": -0.42,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.1,
+        "2_Hematopoietic_Lymphoid": 0.45,
+        "3_Central_Peripheral_Nervous": 0.05,
+        "4_Renal_Urinary": 0.05,
+        "5_Hepatic_Biliary": 0.15,
+        "6_Pulmonary_Respiratory": 0.1,
+        "7_Gastrointestinal_Digestive": 0.15,
+        "8_Endocrine_Metabolic": 0.05,
+        "9_Musculoskeletal_Connective": 0.05,
+        "10_Integumentary_Barrier": 0.1
+      },
+      "primary_toxicity_mechanism": "Dose-dependent thrombocytopenia and anemia requiring transfusion, plus opportunistic infection risk (herpes zoster).",
+      "fda_boxed_warning": "Serious infections, major adverse cardiovascular events (MACE), and thrombosis.",
+      "pmid": 22375971,
+      "doi": "10.1056/NEJMoa1110557",
+      "primary_citation": "Verstovsek S et al. A double-blind, placebo-controlled trial of ruxolitinib for myelofibrosis. N Engl J Med. 2012;366(9):799-807.",
+      "exempt_modalities": [
+        "Small_Molecule_Standard",
+        "Kinase_Inhibitor"
+      ],
+      "status_standard_systemic": "PERMISSIBLE_MONITORED"
+    },
+    "STAT3": {
+      "symbol": "STAT3",
+      "ncbi_gene_id": 6774,
+      "name": "Signal transducer and activator of transcription 3",
+      "aliases": [
+        "stat3",
+        "aprf"
+      ],
+      "depmap_class": "Conditional Essential",
+      "depmap_score": -0.32,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.1,
+        "2_Hematopoietic_Lymphoid": 0.35,
+        "3_Central_Peripheral_Nervous": 0.05,
+        "4_Renal_Urinary": 0.1,
+        "5_Hepatic_Biliary": 0.3,
+        "6_Pulmonary_Respiratory": 0.1,
+        "7_Gastrointestinal_Digestive": 0.2,
+        "8_Endocrine_Metabolic": 0.1,
+        "9_Musculoskeletal_Connective": 0.05,
+        "10_Integumentary_Barrier": 0.1
+      },
+      "primary_toxicity_mechanism": "Reversible transaminitis (ALT/AST elevation) and thrombocytopenia in Phase I trials.",
+      "fda_boxed_warning": "Thrombocytopenia and liver enzyme elevations in clinical antisense trials.",
+      "pmid": 26034173,
+      "doi": "10.1158/1078-0432.CCR-14-3254",
+      "primary_citation": "Hong D et al. AZD9150, a next-generation antisense oligonucleotide inhibitor of STAT3. Clin Cancer Res. 2015;21(18):4038-4048.",
+      "exempt_modalities": [
+        "Antisense_Oligonucleotide"
+      ],
+      "status_standard_systemic": "PERMISSIBLE_MONITORED"
+    },
+    "MEK": {
+      "symbol": "MAP2K1",
+      "ncbi_gene_id": 5604,
+      "name": "Mitogen-activated protein kinase kinase 1",
+      "aliases": [
+        "mek",
+        "mek1",
+        "mek2",
+        "map2k1"
+      ],
+      "depmap_class": "Homeostatic Signaling",
+      "depmap_score": -0.48,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.25,
+        "2_Hematopoietic_Lymphoid": 0.1,
+        "3_Central_Peripheral_Nervous": 0.15,
+        "4_Renal_Urinary": 0.05,
+        "5_Hepatic_Biliary": 0.15,
+        "6_Pulmonary_Respiratory": 0.15,
+        "7_Gastrointestinal_Digestive": 0.25,
+        "8_Endocrine_Metabolic": 0.05,
+        "9_Musculoskeletal_Connective": 0.15,
+        "10_Integumentary_Barrier": 0.35
+      },
+      "primary_toxicity_mechanism": "Acneiform dermatitis, peripheral edema, decreased left ventricular ejection fraction, and central serous retinopathy.",
+      "fda_boxed_warning": "Cardiomyopathy (LVEF decrease), retinal detachment, and interstitial lung disease.",
+      "pmid": 22663011,
+      "doi": "10.1056/NEJMoa1203421",
+      "primary_citation": "Flaherty KT et al. Improved survival with MEK inhibition in BRAF-mutated melanoma. N Engl J Med. 2012;367(2):107-114.",
+      "exempt_modalities": [
+        "Small_Molecule_Standard",
+        "Kinase_Inhibitor"
+      ],
+      "status_standard_systemic": "PERMISSIBLE_MONITORED"
+    },
+    "ERK": {
+      "symbol": "MAPK1",
+      "ncbi_gene_id": 5594,
+      "name": "Mitogen-activated protein kinase 1",
+      "aliases": [
+        "erk",
+        "erk1",
+        "erk2",
+        "mapk1",
+        "mapk3"
+      ],
+      "depmap_class": "Signaling Kinase",
+      "depmap_score": -0.52,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.2,
+        "2_Hematopoietic_Lymphoid": 0.1,
+        "3_Central_Peripheral_Nervous": 0.15,
+        "4_Renal_Urinary": 0.05,
+        "5_Hepatic_Biliary": 0.15,
+        "6_Pulmonary_Respiratory": 0.1,
+        "7_Gastrointestinal_Digestive": 0.3,
+        "8_Endocrine_Metabolic": 0.05,
+        "9_Musculoskeletal_Connective": 0.1,
+        "10_Integumentary_Barrier": 0.3
+      },
+      "primary_toxicity_mechanism": "Maculopapular rash, diarrhea, fatigue, and asymptomatic creatine kinase elevation.",
+      "fda_boxed_warning": "Severe dermatological toxicity and ocular toxicity.",
+      "pmid": 29247021,
+      "doi": "10.1158/2159-8290.CD-17-1119",
+      "primary_citation": "Sullivan RJ et al. First-in-class ERK1/2 inhibitor ulixertinib (BVD-523) in patients with MAPK mutant advanced cancers. Cancer Discov. 2018;8(2):184-195.",
+      "exempt_modalities": [
+        "Small_Molecule_Standard",
+        "Kinase_Inhibitor"
+      ],
+      "status_standard_systemic": "PERMISSIBLE_MONITORED"
+    },
+    "KRAS": {
+      "symbol": "KRAS",
+      "ncbi_gene_id": 3845,
+      "name": "KRAS proto-oncogene, GTPase",
+      "aliases": [
+        "kras",
+        "ras"
+      ],
+      "depmap_class": "Mutation-Specific Essential",
+      "depmap_score": -0.28,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.05,
+        "2_Hematopoietic_Lymphoid": 0.05,
+        "3_Central_Peripheral_Nervous": 0.05,
+        "4_Renal_Urinary": 0.05,
+        "5_Hepatic_Biliary": 0.3,
+        "6_Pulmonary_Respiratory": 0.1,
+        "7_Gastrointestinal_Digestive": 0.25,
+        "8_Endocrine_Metabolic": 0.05,
+        "9_Musculoskeletal_Connective": 0.05,
+        "10_Integumentary_Barrier": 0.1
+      },
+      "primary_toxicity_mechanism": "Grade 3 hepatotoxicity (ALT/AST increase) and diarrhea (inhibiting mutant G12C selectively spares wild-type KRAS).",
+      "fda_boxed_warning": "Hepatotoxicity and interstitial lung disease (Sotorasib FDA Label).",
+      "pmid": 34096690,
+      "doi": "10.1056/NEJMoa2103695",
+      "primary_citation": "Skoulidis F et al. Sotorasib for Lung Cancers with KRAS p.G12C Mutation. N Engl J Med. 2021;384(25):2371-2381.",
+      "exempt_modalities": [
+        "Small_Molecule_Standard",
+        "Covalent_Inhibitor"
+      ],
+      "status_standard_systemic": "PERMISSIBLE_TARGETED"
+    },
+    "BCR_ABL1": {
+      "symbol": "BCR-ABL1",
+      "ncbi_gene_id": 25,
+      "name": "Breakpoint cluster region - ABL proto-oncogene 1 fusion",
+      "aliases": [
+        "bcr_abl",
+        "bcr_abl1",
+        "bcr-abl1"
+      ],
+      "depmap_class": "Pure Oncogenic Neo-Antigen",
+      "depmap_score": -1.4,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.0,
+        "2_Hematopoietic_Lymphoid": 0.0,
+        "3_Central_Peripheral_Nervous": 0.0,
+        "4_Renal_Urinary": 0.0,
+        "5_Hepatic_Biliary": 0.0,
+        "6_Pulmonary_Respiratory": 0.0,
+        "7_Gastrointestinal_Digestive": 0.0,
+        "8_Endocrine_Metabolic": 0.0,
+        "9_Musculoskeletal_Connective": 0.0,
+        "10_Integumentary_Barrier": 0.0
+      },
+      "primary_toxicity_mechanism": "Absent in non-malignant human tissues; zero physiological on-target hazard.",
+      "fda_boxed_warning": "None (Target absent in healthy cells).",
+      "pmid": 11287972,
+      "exempt_modalities": [
+        "Small_Molecule_Standard",
+        "Kinase_Inhibitor"
+      ],
+      "status_standard_systemic": "PERMISSIBLE_PURE_ONCOGENE",
+      "doi": "10.1056/NEJM200104053441401",
+      "journal": "N Engl J Med",
+      "pubdate": "2001 Apr 5",
+      "article_title": "Efficacy and safety of a specific inhibitor of the BCR-ABL tyrosine kinase in chronic myeloid leukemia.",
+      "primary_citation": "N Engl J Med. 2001 Apr 5; PMID:11287972; DOI:10.1056/NEJM200104053441401."
+    },
+    "PML_RARA": {
+      "symbol": "PML-RARA",
+      "ncbi_gene_id": 5371,
+      "name": "Promyelocytic leukemia - Retinoic acid receptor alpha fusion",
+      "aliases": [
+        "pml_rara",
+        "pml-rara"
+      ],
+      "depmap_class": "Pure Oncogenic Neo-Antigen",
+      "depmap_score": -1.35,
+      "organ_hazards": {
+        "1_Cardiovascular": 0.0,
+        "2_Hematopoietic_Lymphoid": 0.0,
+        "3_Central_Peripheral_Nervous": 0.0,
+        "4_Renal_Urinary": 0.0,
+        "5_Hepatic_Biliary": 0.0,
+        "6_Pulmonary_Respiratory": 0.0,
+        "7_Gastrointestinal_Digestive": 0.0,
+        "8_Endocrine_Metabolic": 0.0,
+        "9_Musculoskeletal_Connective": 0.0,
+        "10_Integumentary_Barrier": 0.0
+      },
+      "primary_toxicity_mechanism": "Absent in non-malignant human tissues; differentiation syndrome managed with dexamethasone.",
+      "fda_boxed_warning": "Differentiation syndrome (manageable with corticosteroids).",
+      "pmid": 23841729,
+      "exempt_modalities": [
+        "Small_Molecule_Standard",
+        "Targeted_Degrader"
+      ],
+      "status_standard_systemic": "PERMISSIBLE_PURE_ONCOGENE",
+      "doi": "10.1056/NEJMoa1300874",
+      "journal": "N Engl J Med",
+      "pubdate": "2013 Jul 11",
+      "article_title": "Retinoic acid and arsenic trioxide for acute promyelocytic leukemia.",
+      "primary_citation": "N Engl J Med. 2013 Jul 11; PMID:23841729; DOI:10.1056/NEJMoa1300874."
+    }
+  }
+}

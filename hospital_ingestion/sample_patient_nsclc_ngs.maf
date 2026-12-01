@@ -1,0 +1,5 @@
+Hugo_Symbol	Variant_Classification	HGVSp_Short	Tumor_Sample_Barcode	t_alt_count	t_depth	VAF
+EGFR	Missense_Mutation	p.L858R	PT_HOSP_NSCLC_001	42	100	0.42
+EGFR	Missense_Mutation	p.T790M	PT_HOSP_NSCLC_001	31	100	0.31
+TP53	Nonsense_Mutation	p.R213*	PT_HOSP_NSCLC_001	55	100	0.55
+KRAS	Wild_Type	WT	PT_HOSP_NSCLC_001	0	100	0.00

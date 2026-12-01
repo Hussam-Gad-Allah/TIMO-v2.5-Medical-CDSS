@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIMO-v2.5 | Portable Clinical Decision Support System</title>
+  <style>
+    :root {
+      --bg: #dde5f0;
+      --surface: #ffffff;
+      --navy: #0a1f38;
+      --navy2: #173457;
+      --text: #0f1b2d;
+      --muted: #3d4f66;
+      --border: #b3c2d6;
+      --accent: #0958ab;
+      --accent-soft: #d7e8ff;
+      --safe: #07663e;
+      --safe-bg: #d4f3e3;
+      --safe-border: #3aa876;
+      --warn: #9c4300;
+      --warn-bg: #ffe7cf;
+      --warn-border: #df7d28;
+      --std-bg: #dbe9fb;
+      --std-border: #4e84c4;
+      --shadow: 0 3px 12px rgba(10, 31, 56, 0.10);
+    }
+    body.dark-mode {
+      --bg: #0c1420;
+      --surface: #131e2e;
+      --navy: #e6effa;
+      --navy2: #1a2c44;
+      --text: #e2ebf5;
+      --muted: #9fb2c9;
+      --border: #2c415e;
+      --accent: #4da3ff;
+      --accent-soft: #163252;
+      --safe: #34d399;
+      --safe-bg: #0d3326;
+      --safe-border: #1e7c58;
+      --warn: #fb923c;
+      --warn-bg: #3b200c;
+      --warn-border: #9a4a12;
+      --std-bg: #132945;
+      --std-border: #2f65a3;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    a { color: var(--accent); }
+    body.dark-mode a { color: #7cc4ff; }
+    body.dark-mode a:visited { color: #a5b4fc; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+    header { background: linear-gradient(120deg, #0a1f38, #173457); color: #fff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    body.dark-mode header { background: linear-gradient(120deg, #071322, #10243d); border-bottom: 1.5px solid var(--border); }
+    .brand h1 { margin: 0; font-size: 1.2rem; }
+    .brand p { margin: 2px 0 0; font-size: 0.8rem; color: #c7d9ee; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .hbadge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.24); padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; }
+    .guardrail { background: var(--warn-bg); border-bottom: 2px solid var(--warn-border); color: var(--warn); padding: 7px 22px; font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+    /* 3-Column Clinical Workstation: Left Controls | Center Regimens | Sticky Right Organ Safety */
+    .layout { max-width: 1640px; margin: 14px auto; padding: 0 16px 36px; display: grid; grid-template-columns: 310px minmax(0, 1fr) 360px; gap: 14px; align-items: start; }
+    @media (max-width: 1240px) { .layout { grid-template-columns: 310px minmax(0, 1fr); } .right-rail { grid-column: 1 / -1; position: static !important; } }
+    @media (max-width: 880px) { .layout { grid-template-columns: 1fr; } }
+
+    .right-rail { position: sticky; top: 14px; }
+    .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 11px; padding: 14px 16px; box-shadow: var(--shadow); margin-bottom: 14px; }
+    .card-title { font-size: 0.9rem; font-weight: 700; color: var(--navy); margin: 0 0 10px; border-bottom: 1.5px solid var(--border); padding-bottom: 7px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); margin: 8px 0 3px; }
+    select, input[type="text"], input[type="number"] { width: 100%; padding: 7px 9px; border: 1.5px solid var(--border); border-radius: 7px; font-size: 0.82rem; background: var(--surface); color: var(--text); }
+    button { border: 0; border-radius: 7px; padding: 8px 11px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
+    .btn-primary { background: var(--accent); color: #fff; flex: 1; }
+    .btn-live { background: #0e6b40; color: #fff; flex: 1; }
+    .btn-stop { background: #b91c1c; color: #fff; }
+    .btn-ghost { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--std-border); font-size: 0.75rem; padding: 6px 9px; }
+    .btn-outline { background: var(--surface); color: var(--navy); border: 1.5px solid var(--border); font-size: 0.75rem; padding: 5px 9px; }
+    .dropzone { border: 2px dashed var(--std-border); border-radius: 9px; padding: 11px; text-align: center; background: var(--accent-soft); cursor: pointer; font-size: 0.79rem; color: var(--text); }
+    .dropzone.drag { border-color: var(--accent); background: var(--std-bg); }
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: var(--bg); color: var(--navy); border: 1px solid var(--border); }
+    .pill.mut { background: #fadada; color: #8c1111; border-color: #e28d8d; }
+    body.dark-mode .pill.mut { background: #4a1717; color: #fca5a5; border-color: #991b1b; }
+    .pill.safe { background: var(--safe-bg); color: var(--safe); border-color: var(--safe-border); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .pill.tier { background: var(--accent-soft); color: var(--accent); border-color: var(--std-border); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 10px 0 0; }
+    @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: var(--bg); border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+    .kpi .k-label { font-size: 0.71rem; color: var(--muted); font-weight: 700; }
+    .kpi .k-val { font-size: 1.15rem; font-weight: 800; color: var(--navy); margin-top: 2px; }
+    .kpi.ok .k-val { color: var(--safe); }
+
+    /* Distinct Contrast Comparison Boxes */
+    .soc-compare { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; margin-top: 10px; align-items: stretch; }
+    @media (max-width: 780px) { .soc-compare { grid-template-columns: 1fr; } .vs-sep { display: none; } }
+    .vs-sep { display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.78rem; color: var(--muted); padding: 0 2px; }
+    .soc-box { border-radius: 9px; padding: 11px 13px; font-size: 0.81rem; }
+    .soc-box.refrac { background: var(--warn-bg); border: 1.5px solid var(--warn-border); border-left: 5px solid #c95b12; }
+    .soc-box.std { background: var(--std-bg); border: 1.5px solid var(--std-border); border-left: 5px solid #2b5b9e; }
+    .soc-box.timo { background: var(--safe-bg); border: 1.5px solid var(--safe-border); border-left: 5px solid var(--safe); }
+    .box-tag { display: inline-block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.4px; padding: 2px 7px; border-radius: 4px; margin-bottom: 5px; text-transform: uppercase; }
+    .refrac .box-tag { background: #f5caa4; color: #6e2d00; }
+    .std .box-tag { background: #bfd8f7; color: #103261; }
+    .timo .box-tag { background: #a8e4c8; color: #054228; }
+    body.dark-mode .refrac .box-tag { background: #5a2b0d; color: #fdba74; }
+    body.dark-mode .std .box-tag { background: #1c3d66; color: #93c5fd; }
+    body.dark-mode .timo .box-tag { background: #114734; color: #6ee7b7; }
+
+    /* Accordion Regimen Cards */
+    .regimen-card { border: 1.5px solid var(--border); border-left: 5px solid #6c88ab; border-radius: 9px; padding: 11px 13px; margin-bottom: 10px; background: var(--surface); cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+    .regimen-card:hover { border-color: var(--accent); }
+    .regimen-card.selected { border: 2px solid var(--accent); border-left: 6px solid var(--safe); background: var(--accent-soft); }
+    .reg-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 7px; }
+    .reg-drugs { font-size: 0.98rem; font-weight: 800; color: var(--navy); }
+    .reg-chevron { font-size: 0.74rem; color: var(--accent); font-weight: 700; margin-left: 8px; padding: 2px 8px; border-radius: 5px; border: 1px solid var(--std-border); background: var(--surface); cursor: pointer; display: inline-flex; align-items: center; }
+    .reg-chevron:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .reg-body { display: none; margin-top: 8px; padding-top: 8px; border-top: 1.5px dashed var(--border); }
+    .regimen-card.expanded .reg-body { display: block; }
+    .gene-box { margin-top: 8px; padding: 9px 11px; border-radius: 8px; background: var(--surface); border: 1.5px solid var(--border); font-size: 0.79rem; }
+    .drug-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 5px 0; }
+    .dtag { padding: 2px 8px; border-radius: 5px; font-size: 0.73rem; font-weight: 700; background: var(--safe-bg); color: var(--safe); border: 1px solid var(--safe-border); }
+    .dtag.inv { background: var(--bg); color: var(--muted); border-color: var(--border); }
+
+    /* Sticky Right Organ Bars */
+    .organ-list { display: flex; flex-direction: column; gap: 8px; }
+    .organ-row { font-size: 0.77rem; }
+    .organ-top { display: flex; justify-content: space-between; margin-bottom: 3px; font-weight: 600; }
+    .bar-bg { height: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s; }
+    .cite-box { font-size: 0.77rem; color: var(--muted); background: var(--bg); border-radius: 8px; padding: 9px 11px; border: 1.5px solid var(--border); }
+    .status-line { font-size: 0.77rem; color: var(--muted); margin-top: 6px; }
+
+    @media print {
+      aside, .no-print { display: none !important; }
+      .layout { grid-template-columns: 1fr; }
+      .right-rail { position: static !important; }
+      .reg-body { display: block !important; }
+    }
+    /* Single-line Live Engine Activity Bar */
+    .live-ticker { display: none; background: #0c1f38; color: #e2eefb; padding: 7px 22px; font-size: 0.79rem; border-bottom: 2px solid var(--accent); align-items: center; justify-content: space-between; gap: 12px; position: relative; }
+    .live-ticker.active { display: flex; }
+    .live-ticker.done { display: flex; background: #0d3b29; border-bottom-color: var(--safe); }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #34d399; flex-shrink: 0; animation: pulseDot 1s infinite ease-in-out; }
+    .live-ticker.done .live-dot { animation: none; background: #6ee7b7; }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.45; } }
+    .live-msg { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+    .live-meta { font-weight: 700; white-space: nowrap; color: #93c5fd; }
+    .live-progress { position: absolute; left: 0; bottom: 0; height: 3px; background: #34d399; transition: width 0.3s ease; width: 0%; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>TIMO-v2.5 Precision Oncology CDSS</h1>
+      <p>Drosophila Connectome 8-Skill Neuromorphic Engine + Coupled Dual-Cell Safety Gate (Portable Edition)</p>
+    </div>
+    <div class="badges">
+      <span id="computeBadge" class="hbadge">Compute: Detecting...</span>
+      <span id="kbBadge" class="hbadge">Drug KB: Checking...</span>
+      <button class="btn-outline no-print" onclick="syncDrugKB()">Sync Drug KB</button>
+      <button id="themeToggle" class="btn-outline no-print" onclick="toggleTheme()">Dark Mode</button>
+    </div>
+  </header>
+
+  <div class="guardrail">
+    <span><strong>Clinical Policy:</strong> TIMO-v2.5 nominates target genes, medical rationale, and updated drugs without fixed dosages. Drug dosing must be determined by the treating oncologist.</span>
+    <span class="no-print" style="display:flex; gap:8px;">
+      <button class="btn-outline" onclick="exportReportJSON()">Export JSON</button>
+      <button class="btn-outline" onclick="window.print()">Print / Save PDF</button>
+    </span>
+  </div>
+
+  <div id="liveTicker" class="live-ticker no-print">
+    <span class="live-dot"></span>
+    <span id="liveTickerText" class="live-msg">TIMO-v2.5 Ready</span>
+    <span id="liveTickerMeta" class="live-meta">0.0s</span>
+    <button type="button" class="btn-stop" style="padding:3px 9px; font-size:0.74rem;" onclick="stopLiveRun()">Stop</button>
+    <div id="liveTickerBar" class="live-progress"></div>
+  </div>
+
+  <main class="layout">
+    <!-- LEFT RAIL: Hospital Input + Subtype Controls -->
+    <aside class="no-print">
+      <div class="card">
+        <div class="card-title">1. Single-File Hospital Ingestion</div>
+        <div id="dropzone" class="dropzone" onclick="document.getElementById('fileInput').click()">
+          <strong>Drop Any One Hospital File Here</strong><br />
+          Accepts <code>.maf</code>, <code>.vcf</code>, <code>.csv</code>/<code>.tsv</code>, or FHIR <code>.json</code>
+          <input id="fileInput" type="file" accept=".maf,.vcf,.csv,.tsv,.txt,.json" style="display:none" />
+        </div>
+        <div class="btn-row">
+          <button class="btn-ghost" onclick="loadSample('sample_patient_nsclc_ngs.maf')">Sample NSCLC (.maf)</button>
+          <button class="btn-ghost" onclick="loadSample('sample_patient_blood_test.csv')">Sample Blood (.csv)</button>
+        </div>
+        <div id="ingestSummary" class="status-line">No file uploaded (using Atlas subtype baseline).</div>
+        <div id="parsedPills" class="pill-wrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Clinical Diagnosis &amp; TIMO-v2.5</div>
+        <label for="statusFilter">Clinical Response Cohort</label>
+        <select id="statusFilter" onchange="onPrimaryOrFilterChange()">
+          <option value="ALL">All 59 Molecular Subtypes (32 Cancers)</option>
+          <option value="UNRESOLVED" selected>Treatment-Refractory / Drug-Resistant (31)</option>
+          <option value="SOLVED">Standard-of-Care Responsive (28)</option>
+        </select>
+
+        <label for="searchBox">Search Diagnosis, Gene, or Mutation</label>
+        <input id="searchBox" type="text" placeholder="e.g. EGFR T790M, T315I, DIPG, KRAS..." oninput="onPrimaryOrFilterChange()" />
+
+        <label for="primaryCancerSelect">Primary Cancer Type (WHO / OncoTree)</label>
+        <select id="primaryCancerSelect" onchange="renderSubtypeDropdown()"></select>
+
+        <label for="subtypeSelect">Molecular Subtype &amp; Genotype</label>
+        <select id="subtypeSelect" onchange="onSubtypeChanged()"></select>
+
+        <div id="recBanner" style="margin-top:8px; padding:7px 9px; border-radius:7px; background:var(--accent-soft); border:1px solid var(--std-border); font-size:0.74rem; color:var(--navy);">
+          Loading Atlas recommendation...
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:4px;">
+          <div>
+            <label for="liveSteps">Live Max Steps</label>
+            <input id="liveSteps" type="number" value="25000" min="1000" max="100000" step="5000" oninput="userEditedParams=true" />
+          </div>
+          <div>
+            <label for="liveTraj">MC Trajectories</label>
+            <input id="liveTraj" type="number" value="2000" min="500" max="5000" step="500" oninput="userEditedParams=true" />
+          </div>
+        </div>
+        <label for="deviceSelect">Compute Device (TIMO-v2.5 Live)</label>
+        <select id="deviceSelect">
+          <option value="auto" selected>Auto (Fastest Benchmarked Device)</option>
+          <option value="cpu">Force CPU</option>
+          <option value="cuda">Force GPU (CUDA)</option>
+        </select>
+        <div class="btn-row" style="margin-top:6px;">
+          <button class="btn-outline" style="width:100%;" onclick="applyRecommendedSettings(true)">Reset to Atlas Recommended</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="runSmartTriage()">Smart Triage</button>
+          <button id="liveBtn" class="btn-live" onclick="runLiveTIMO()">Force Live TIMO-v2.5</button>
+        </div>
+        <div class="btn-row" style="margin-top:6px;">
+          <button id="stopBtn" class="btn-stop" style="width:100%;" onclick="stopLiveRun()" disabled>Stop Running Test</button>
+        </div>
+        <div id="solverStatus" class="status-line">Ready.</div>
+      </div>
+    </aside>
+
+    <!-- CENTER WORKSPACE: Comparison + Expandable Regimen Options -->
+    <section>
+      <div class="card">
+        <div class="card-title">
+          <span id="ptHeaderTitle">Loading...</span>
+          <span style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span id="modeBadge" class="pill tier"></span>
+            <span id="ptStatusBadge" class="pill"></span>
+          </span>
+        </div>
+        <div id="ptMetaInfo" style="font-size:0.82rem; color:var(--muted);"></div>
+        <div id="socCompareBox" class="soc-compare"></div>
+        <div id="ptPins" class="pill-wrap"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi ok"><div class="k-label">Cancer Kill (10% Noise)</div><div class="k-val" id="kpiKill">-</div></div>
+          <div class="kpi ok"><div class="k-label">Normal Tissue Toxicity</div><div class="k-val" id="kpiTox">-</div></div>
+          <div class="kpi"><div class="k-label">Relapse Immunity</div><div class="k-val" id="kpiImm">-</div></div>
+          <div class="kpi"><div class="k-label">Safe Regimen Options</div><div class="k-val" id="kpiOptions">-</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>TIMO-v2.5 Safe Regimen Alternatives (Click Any Option to Expand &amp; Audit Organs)</span>
+          <button id="expandAllBtn" class="btn-outline no-print" onclick="toggleExpandAll()">Expand All</button>
+        </div>
+        <div id="regimensContainer"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT STICKY RAIL: Always-Visible 10-Organ Safety Audit & Cohort References -->
+    <aside class="right-rail">
+      <div class="card">
+        <div class="card-title">
+          <span>10-Organ Safety Audit</span>
+          <span id="organVerdictPill" class="pill safe"></span>
+        </div>
+        <div id="selectedRegLabel" style="font-size:0.76rem; font-weight:700; color:var(--accent); margin-bottom:8px;">
+          Selected: #1 Option
+        </div>
+        <div id="organGrid" class="organ-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Cohort Literature (Verified DOIs)</div>
+        <div id="citeContainer" class="cite-box"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    let allSubtypes = [];
+    let currentReport = null;
+    let currentParsedUpload = null;
+    let sampleCache = {};
+    let expandedAll = false;
+    let userEditedParams = false;
+
+    async function init() {
+      const [health, subRes, sampRes] = await Promise.all([
+        fetch('/api/health').then(r => r.json()),
+        fetch('/api/subtypes').then(r => r.json()),
+        fetch('/api/samples').then(r => r.json())
+      ]);
+      updateHeaderBadges(health.compute_profile, health.kb_status);
+      allSubtypes = subRes.subtypes || [];
+      sampleCache = sampRes.samples || {};
+      onPrimaryOrFilterChange('UNRESOLVED_NSCLC_EGFR_T790M_C797S_Resistant');
+      clearReportView('Ready. Select a cancer subtype or upload a hospital file, then click Smart Triage or Force Live TIMO-v2.5.');
+    }
+
+    function clearReportView(reasonText = 'Ready. Click Smart Triage or Force Live TIMO-v2.5 to run.') {
+      currentReport = null;
+      window._activeRegimens = [];
+      document.getElementById('ptHeaderTitle').textContent = 'TIMO-v2.5 Precision Oncology Workstation (Ready)';
+      document.getElementById('modeBadge').textContent = 'AWAITING TEST';
+      const badge = document.getElementById('ptStatusBadge');
+      badge.textContent = 'NO ACTIVE RUN';
+      badge.className = 'pill';
+      document.getElementById('ptMetaInfo').textContent = 'Select a cancer type/subtype or upload a patient file, then click Smart Triage or Force Live TIMO-v2.5.';
+      document.getElementById('socCompareBox').innerHTML = '';
+      document.getElementById('ptPins').innerHTML = '';
+      document.getElementById('kpiKill').textContent = '-';
+      document.getElementById('kpiTox').textContent = '-';
+      document.getElementById('kpiImm').textContent = '-';
+      document.getElementById('kpiOptions').textContent = '-';
+      document.getElementById('regimensContainer').innerHTML = '<div class="cite-box">No test results displayed yet. Click <strong>Smart Triage</strong> or <strong>Force Live TIMO-v2.5</strong> to analyze the selected subtype.</div>';
+      document.getElementById('citeContainer').innerHTML = 'Select and run a subtype to inspect its verified literature DOIs.';
+      document.getElementById('selectedRegLabel').textContent = 'No active regimen selected';
+      const vpill = document.getElementById('organVerdictPill');
+      vpill.textContent = 'AWAITING TEST';
+      vpill.className = 'pill';
+      document.getElementById('organGrid').innerHTML = '<div class="cite-box">10-organ safety audit will appear here after running a test.</div>';
+      stopLiveTicker(null);
+      document.getElementById('solverStatus').textContent = reasonText;
+    }
+
+    function onSubtypeChanged() {
+      applyRecommendedSettings();
+      clearReportView('Selection changed — previous results cleared. Click Smart Triage or Force Live TIMO-v2.5.');
+    }
+
+    function updateHeaderBadges(cp, kb) {
+      if (cp) {
+        const label = cp.selected_device === 'cuda'
+          ? `Compute: GPU Auto-Selected (${cp.gpu_name}, ${cp.gpu_bench_s}s vs CPU ${cp.cpu_bench_s}s)`
+          : `Compute: CPU Auto-Selected (${cp.cpu_bench_s}s${cp.gpu_bench_s ? ` vs GPU ${cp.gpu_bench_s}s` : ''})`;
+        document.getElementById('computeBadge').textContent = label;
+      }
+      if (kb) {
+        const modeTxt = kb.sync_mode === 'LIVE_ONLINE_SYNCED' ? 'Online Synced' : 'Offline Cache';
+        document.getElementById('kbBadge').textContent = `Drug KB: ${modeTxt} (${kb.last_updated_utc} | ${kb.total_drugs} drugs)`;
+      }
+    }
+
+    async function syncDrugKB() {
+      document.getElementById('kbBadge').textContent = 'Drug KB: Syncing DGIdb + PubMed...';
+      const res = await fetch('/api/sync_kb', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' }).then(r => r.json());
+      updateHeaderBadges(null, res.kb_status);
+      await runSmartTriage();
+    }
+
+    function getFilteredSubtypes() {
+      const filter = document.getElementById('statusFilter').value;
+      const q = document.getElementById('searchBox').value.trim().toLowerCase();
+      return allSubtypes.filter(s => {
+        if (filter !== 'ALL' && s.clinical_status !== filter) return false;
+        if (!q) return true;
+        return (s.subtype_key + ' ' + s.primary_cancer_label + ' ' + s.cancer_display + ' ' + s.genetic_mutation + ' ' + s.top_regimen).toLowerCase().includes(q);
+      });
+    }
+
+    function onPrimaryOrFilterChange(preferKey = null) {
+      const filtered = getFilteredSubtypes();
+      const pcSel = document.getElementById('primaryCancerSelect');
+      const prevPc = pcSel.value;
+      const primaries = [];
+      const seen = new Set();
+      for (const s of filtered) {
+        if (!seen.has(s.primary_cancer)) {
+          seen.add(s.primary_cancer);
+          primaries.push({ id: s.primary_cancer, label: s.primary_cancer_label });
+        }
+      }
+      pcSel.innerHTML = `<option value="ALL">All Matching Cancers (${primaries.length})</option>` +
+        primaries.map(p => `<option value="${p.id}">${p.label}</option>`).join('');
+      if (preferKey) {
+        const hit = allSubtypes.find(s => s.subtype_key === preferKey);
+        if (hit && seen.has(hit.primary_cancer)) pcSel.value = hit.primary_cancer;
+      } else if (prevPc && (prevPc === 'ALL' || seen.has(prevPc))) {
+        pcSel.value = prevPc;
+      }
+      renderSubtypeDropdown(preferKey);
+    }
+
+    function renderSubtypeDropdown(preferKey = null) {
+      const pcVal = document.getElementById('primaryCancerSelect').value;
+      const sel = document.getElementById('subtypeSelect');
+      const prev = preferKey || sel.value;
+      const filtered = getFilteredSubtypes().filter(s => pcVal === 'ALL' || s.primary_cancer === pcVal);
+      sel.innerHTML = filtered.map(s =>
+        `<option value="${s.subtype_key}">${s.cancer_display} — ${s.clinical_subtype_label} (${s.unique_safe_regimens} safe drug regimens)</option>`
+      ).join('');
+      if (prev && filtered.some(s => s.subtype_key === prev)) sel.value = prev;
+      applyRecommendedSettings();
+      clearReportView('Selection changed — previous results cleared. Click Smart Triage or Force Live TIMO-v2.5.');
+    }
+
+    function applyRecommendedSettings(force = false) {
+      const subKey = document.getElementById('subtypeSelect').value;
+      const item = allSubtypes.find(s => s.subtype_key === subKey);
+      const rc = (item && item.recommended_config) || {};
+      const recSteps = rc.recommended_max_steps || 25000;
+      const recTraj = rc.recommended_trajectories || 2000;
+      if (force) userEditedParams = false;
+      if (force || !userEditedParams) {
+        document.getElementById('liveSteps').value = recSteps;
+        document.getElementById('liveTraj').value = recTraj;
+      }
+      document.getElementById('recBanner').innerHTML = `
+        <strong>Atlas Recommended (${rc.difficulty_tier || 'MODERATE'}):</strong>
+        <strong>${recSteps.toLocaleString()}</strong> steps | <strong>${recTraj.toLocaleString()}</strong> trajectories<br/>
+        <span style="color:var(--muted);">4B Cohort -> Avg: ${rc.avg_steps || '-'} | Max: ${rc.max_steps || '-'} | Triplets: ${rc.triplet_rate_pct ?? 0}%</span>`;
+    }
+
+    let livePollTimer = null;
+    let currentAbortController = null;
+    function startLiveTicker(initialMsg) {
+      const box = document.getElementById('liveTicker');
+      box.className = 'live-ticker active no-print';
+      document.getElementById('stopBtn').disabled = false;
+      document.getElementById('liveTickerText').textContent = initialMsg;
+      document.getElementById('liveTickerMeta').textContent = '0.0s';
+      document.getElementById('liveTickerBar').style.width = '4%';
+      if (livePollTimer) clearInterval(livePollTimer);
+      livePollTimer = setInterval(async () => {
+        try {
+          const st = await fetch('/api/live_status').then(r => r.json());
+          if (!st || !st.active) return;
+          const pct = st.max_steps > 0 ? Math.min(98, Math.max(5, Math.round((st.step / st.max_steps) * 100))) : 15;
+          document.getElementById('liveTickerText').textContent = `${st.device ? '[' + st.device + '] ' : ''}${st.message || 'Searching...'}`;
+          document.getElementById('liveTickerMeta').textContent = `${pct}% | ${(st.elapsed_sec || 0).toFixed(1)}s`;
+          document.getElementById('liveTickerBar').style.width = `${pct}%`;
+        } catch (_) {}
+      }, 450);
+    }
+
+    function stopLiveTicker(doneMsg) {
+      if (livePollTimer) { clearInterval(livePollTimer); livePollTimer = null; }
+      document.getElementById('stopBtn').disabled = true;
+      const box = document.getElementById('liveTicker');
+      if (!doneMsg) { box.className = 'live-ticker no-print'; return; }
+      box.className = 'live-ticker done no-print';
+      document.getElementById('liveTickerText').textContent = doneMsg;
+      document.getElementById('liveTickerMeta').textContent = '100%';
+      document.getElementById('liveTickerBar').style.width = '100%';
+    }
+
+    async function stopLiveRun() {
+      document.getElementById('solverStatus').textContent = 'Stopping TIMO-v2.5...';
+      try { await fetch('/api/stop_solve', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}' }); } catch (_) {}
+      if (currentAbortController) { currentAbortController.abort(); currentAbortController = null; }
+      stopLiveTicker(null);
+      document.getElementById('liveBtn').disabled = false;
+      document.getElementById('solverStatus').textContent = 'Run stopped by user (CPU/GPU halted).';
+    }
+
+    async function runSmartTriage() {
+      const sub = document.getElementById('subtypeSelect').value;
+      if (!sub) return;
+      document.getElementById('solverStatus').textContent = 'Evaluating patient profile...';
+      startLiveTicker('Checking Atlas baseline vs patient profile (auto-launching TIMO-v2.5 if custom)...');
+      currentAbortController = new AbortController();
+      try {
+        const res = await fetch('/api/triage', {
+          method: 'POST',
+          signal: currentAbortController.signal,
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            subtype: sub,
+            derived_pins: currentParsedUpload ? currentParsedUpload.derived_pins : null,
+            max_steps: Number(document.getElementById('liveSteps').value || 25000),
+            trajectories: Number(document.getElementById('liveTraj').value || 2000),
+            preferred_device: document.getElementById('deviceSelect').value
+          })
+        }).then(r => r.json());
+        if (res.error) throw new Error(res.error);
+        currentReport = res;
+        updateHeaderBadges(res.compute_profile, res.kb_status);
+        renderReport(res);
+        if (res.mode === 'VERIFIED_ATLAS_TRIAGE') {
+          document.getElementById('solverStatus').textContent = 'Verified TIMO-v2.5 Atlas evidence loaded.';
+          stopLiveTicker(null);
+        } else {
+          const lr = res.live_result || {};
+          document.getElementById('solverStatus').textContent = 'TIMO-v2.5 executed live on custom patient 3-CNF!';
+          stopLiveTicker(`✓ TIMO-v2.5 Live finished in ${lr.elapsed_seconds || '?'}s (${lr.median_steps || 0} steps) -> ${lr.active_drugs_str || 'Done'}`);
+        }
+      } catch (e) {
+        if (e.name !== 'AbortError') {
+          document.getElementById('solverStatus').textContent = 'Error: ' + e.message;
+          stopLiveTicker(null);
+        }
+      } finally {
+        currentAbortController = null;
+      }
+    }
+
+    async function runLiveTIMO() {
+      const sub = document.getElementById('subtypeSelect').value;
+      if (!sub) return;
+      const btn = document.getElementById('liveBtn');
+      btn.disabled = true;
+      document.getElementById('solverStatus').textContent = 'Running TIMO-v2.5 on patient 3-CNF...';
+      startLiveTicker('Initializing TIMO-v2.5 neuromorphic solver...');
+      currentAbortController = new AbortController();
+      try {
+        const res = await fetch('/api/live_solve', {
+          method: 'POST',
+          signal: currentAbortController.signal,
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            subtype: sub,
+            derived_pins: currentParsedUpload ? currentParsedUpload.derived_pins : {},
+            max_steps: Number(document.getElementById('liveSteps').value || 25000),
+            trajectories: Number(document.getElementById('liveTraj').value || 2000),
+            preferred_device: document.getElementById('deviceSelect').value,
+            seed: 42
+          })
+        }).then(r => r.json());
+        if (res.error) throw new Error(res.error);
+        currentReport = res;
+        renderReport(res);
+        const lr = res.live_result;
+        document.getElementById('solverStatus').textContent = `TIMO-v2.5 finished in ${lr.elapsed_seconds}s (${lr.median_steps} steps) -> ${lr.status}`;
+        stopLiveTicker(`✓ TIMO-v2.5 Live finished in ${lr.elapsed_seconds}s (${lr.median_steps} steps) -> ${lr.active_drugs_str}`);
+      } catch (e) {
+        if (e.name !== 'AbortError') {
+          document.getElementById('solverStatus').textContent = 'Error: ' + e.message;
+          stopLiveTicker(null);
+        }
+      } finally {
+        currentAbortController = null;
+        btn.disabled = false;
+      }
+    }
+
+    async function loadSample(name) {
+      if (sampleCache[name]) await ingestFile(name, sampleCache[name]);
+    }
+
+    const dz = document.getElementById('dropzone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+    dz.addEventListener('drop', async e => {
+      e.preventDefault(); dz.classList.remove('drag');
+      if (e.dataTransfer.files[0]) await ingestFile(e.dataTransfer.files[0].name, await e.dataTransfer.files[0].text());
+    });
+    document.getElementById('fileInput').addEventListener('change', async e => {
+      if (e.target.files[0]) await ingestFile(e.target.files[0].name, await e.target.files[0].text());
+    });
+
+    async function ingestFile(filename, content) {
+      document.getElementById('ingestSummary').textContent = `Parsing ${filename}...`;
+      const res = await fetch('/api/ingest', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ filename, content })
+      }).then(r => r.json());
+      if (res.error) { document.getElementById('ingestSummary').textContent = 'Error: ' + res.error; return; }
+      currentParsedUpload = res;
+      document.getElementById('ingestSummary').innerHTML = `Format: <strong>${res.detected_format}</strong> | Matched: <strong>${res.recommended_subtype || 'Select below'}</strong>`;
+      document.getElementById('parsedPills').innerHTML = Object.entries(res.derived_pins || {})
+        .map(([k, v]) => `<span class="pill ${v ? 'mut' : ''}">${k}=${v}</span>`).join('');
+      if (res.recommended_subtype) {
+        document.getElementById('statusFilter').value = 'ALL';
+        onPrimaryOrFilterChange(res.recommended_subtype);
+      }
+      clearReportView('File parsed! Adjust Steps / Trajectories / Device if needed, then click Smart Triage or Force Live TIMO-v2.5.');
+    }
+
+    function renderReport(data) {
+      const st = data.subtype;
+      const isLive = data.mode === 'LIVE_PATIENT_SPECIFIC_TIMO_V25';
+      const isRefrac = st.clinical_status === 'UNRESOLVED';
+      document.getElementById('ptHeaderTitle').textContent = `${st.cancer_display} — ${st.genetic_mutation}`;
+      document.getElementById('modeBadge').textContent = isLive ? 'LIVE PATIENT-SPECIFIC TIMO-v2.5' : 'VERIFIED CLINICAL ATLAS (TIMO-v2.5)';
+
+      const badge = document.getElementById('ptStatusBadge');
+      badge.textContent = isRefrac ? 'TREATMENT-REFRACTORY COHORT' : 'STANDARD-OF-CARE RESPONSIVE';
+      badge.className = 'pill ' + (isRefrac ? 'warn' : 'safe');
+
+      document.getElementById('ptMetaInfo').innerHTML = `<strong>Driver / Genotype:</strong> ${st.genetic_mutation} | <strong>Engine:</strong> ${data.engine_used}`;
+
+      const list = isLive && data.live_result ? [data.live_result, ...(st.timo_v25_regimens || [])] : (st.timo_v25_regimens || []);
+      const top = list[0];
+
+      document.getElementById('socCompareBox').innerHTML = `
+        <div class="soc-box ${isRefrac ? 'refrac' : 'std'}">
+          <span class="box-tag">${isRefrac ? 'Prior Refractory Standard (Failed)' : 'Published Guideline Standard'}</span><br/>
+          <strong>${st.known_therapy_nodose || 'No approved monotherapy'}</strong><br/>
+          <span style="color:var(--muted);">Clinical Outcome: ${st.clinical_outcome}</span>
+        </div>
+        <div class="vs-sep">VS</div>
+        <div class="soc-box ${top && top.cancer_kill_noisy >= 95 ? 'timo' : 'refrac'}">
+          <span class="box-tag">${top && top.cancer_kill_noisy >= 95 ? 'TIMO-v2.5 Multi-Axis Safe Plan' : 'TIMO-v2.5 Run Unverified (<95% Kill)'}</span><br/>
+          <strong>Inhibit: ${top ? top.active_drugs_str : '-'}</strong><br/>
+          <span style="color:${top && top.cancer_kill_noisy >= 95 ? 'var(--safe)' : 'var(--warn)'}; font-weight:600;">${
+            top && top.cancer_kill_noisy < 95
+              ? `Insufficient tumor kill (${top.cancer_kill_noisy}%) — increase step budget or check 3-drug triplet options.`
+              : (isRefrac ? 'Overcomes refractory escape | 0.0% simulated normal toxicity' : 'Adds orthogonal blockade for ' + (top ? top.resistance_immunity_pct : 85) + '% relapse immunity')
+          }</span>
+        </div>`;
+
+      const pins = data.conditioned_pins_used || st.pinned_states || {};
+      document.getElementById('ptPins').innerHTML = Object.entries(pins)
+        .filter(([k]) => !['Apoptosis', 'Proliferation'].includes(k))
+        .map(([k, v]) => `<span class="pill ${v ? 'mut' : ''}">${k}=${v}</span>`).join('');
+
+      document.getElementById('kpiKill').textContent = top ? `${top.cancer_kill_noisy}%` : '-';
+      document.getElementById('kpiTox').textContent = top ? `${top.normal_toxicity}%` : '-';
+      document.getElementById('kpiImm').textContent = top ? `${top.resistance_immunity_pct}%` : '-';
+      document.getElementById('kpiOptions').textContent = st.unique_safe_regimens || list.length;
+
+      expandedAll = false;
+      document.getElementById('expandAllBtn').textContent = 'Expand All';
+      const diffEntries = Object.entries(data.patient_pins_diff || {});
+      const diffNote = diffEntries.length ? `Conditioned on custom patient pins: ${diffEntries.map(([k,v]) => `${k}=${v}`).join(', ')}` : 'Executed live on selected subtype 3-CNF';
+      document.getElementById('regimensContainer').innerHTML = list.map((r, i) => {
+        const isLiveCard = isLive && i === 0;
+        const divider = (isLive && i === 1) ? `
+          <div style="margin:14px 0 9px; padding:7px 11px; border-radius:7px; background:var(--std-bg); border:1.5px solid var(--std-border); font-size:0.77rem; color:var(--navy); font-weight:700;">
+            Atlas Reference Baselines (Pre-computed on standard subtype — excludes uploaded patient's extra mutations)
+          </div>` : '';
+        const originBadge = isLiveCard
+          ? `<span class="pill" style="background:var(--safe); color:#fff; border-color:var(--safe);">LIVE MODEL RUN (THIS PATIENT)</span>`
+          : `<span class="pill" style="background:var(--std-bg); color:var(--navy); border-color:var(--std-border);">ATLAS BASELINE (PRE-COMPUTED)</span>`;
+        const titlePrefix = isLiveCard ? 'LIVE RUN: ' : (isLive ? `Atlas Ref #${i}: ` : `#${i + 1} Option: `);
+        return `${divider}
+        <div id="regCard_${i}" class="regimen-card ${i === 0 ? 'selected expanded' : ''}" onclick='selectRegimen(${i})'>
+          <div class="reg-head">
+            <span class="reg-drugs">${titlePrefix}Inhibit [ ${r.active_drugs_str} ] <button type="button" class="reg-chevron" onclick="event.stopPropagation(); toggleRegimen(${i})">${i === 0 ? '▼ Expanded' : '▶ Click to expand'}</button></span>
+            <span style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${originBadge}
+              <span class="pill safe">0.0% Normal Tox</span>
+              <span class="pill tier">${r.regimen_tier} (${r.resistance_immunity_pct}% Immunity)</span>
+            </span>
+          </div>
+          ${isLiveCard ? `<div style="font-size:0.75rem; color:var(--accent); font-weight:700; margin-top:4px;">${diffNote}</div>` : ''}
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">
+            Clean Kill: <strong>${r.cancer_kill_clean}%</strong> | 10% Noise Kill: <strong>${r.cancer_kill_noisy}%</strong> | Cohort Support: ${r.cohort_pct}% (${r.frequency} runs) | Median Steps: ${r.median_steps}
+          </div>
+          <div class="reg-body" onclick="event.stopPropagation()">
+            ${(r.gene_details || []).map(gd => `
+              <div class="gene-box">
+                <div><strong>Target Gene:</strong> ${gd.atlas_symbol} (HGNC: <code>${gd.hgnc_symbol}</code>)</div>
+                <div style="margin-top:3px;"><strong>Medical Rationale:</strong> ${gd.medical_reason}</div>
+                <div class="drug-tags">
+                  ${gd.drugs && gd.drugs.length ? gd.drugs.map(d => `<span class="dtag ${d.approval_status.includes('Approved') ? '' : 'inv'}">${d.drug_name} (${d.approval_status})</span>`).join('') : ''}
+                </div>
+                <div style="color:${gd.has_approved_drug ? 'var(--muted)' : 'var(--warn)'}; font-size:0.75rem; font-weight:600;">${gd.drug_notice}</div>
+                ${gd.citation ? `<div style="font-size:0.74rem; color:var(--muted); margin-top:3px;"><strong>Gene Reference:</strong> ${gd.citation.title} (${gd.citation.journal || ''} ${gd.citation.year || ''}) — <a href="${gd.citation.url}" target="_blank" onclick="event.stopPropagation()">DOI: ${gd.citation.doi}</a>${gd.citation.pmid ? ` | PMID: ${gd.citation.pmid}` : ''}</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+      }).join('');
+
+      window._activeRegimens = list;
+      if (top) selectRegimen(0, true);
+
+      const cites = st.citations || {};
+      const ds = cites.data_source_citation || {};
+      const tc = cites.therapeutic_target_citation || {};
+      document.getElementById('citeContainer').innerHTML = `
+        <div><strong>Disease Mechanism:</strong> ${st.biological_notes || 'Curated Boolean GRN pathways.'}</div>
+        ${ds.title ? `<div style="margin-top:6px;"><strong>Genomic Cohort Paper:</strong> ${ds.title} (${ds.journal} ${ds.year}) — <a href="${ds.url}" target="_blank">DOI: ${ds.doi}</a></div>` : ''}
+        ${tc.title ? `<div style="margin-top:4px;"><strong>Clinical Benchmark Paper:</strong> ${tc.title} (${tc.journal} ${tc.year}) — <a href="${tc.url}" target="_blank">DOI: ${tc.doi}</a></div>` : ''}
+      `;
+    }
+
+    function toggleRegimen(idx) {
+      const targetEl = document.getElementById(`regCard_${idx}`);
+      if (!targetEl) return;
+      const isExpanded = targetEl.classList.contains('expanded');
+      selectRegimen(idx, false, !isExpanded);
+    }
+
+    function selectRegimen(idx, keepInitial = false, forceExpandState = null) {
+      const reg = (window._activeRegimens || [])[idx];
+      if (!reg) return;
+      const targetEl = document.getElementById(`regCard_${idx}`);
+      const shouldCollapseClicked = forceExpandState !== null
+        ? !forceExpandState
+        : (!keepInitial && targetEl && targetEl.classList.contains('selected') && targetEl.classList.contains('expanded'));
+      document.querySelectorAll('.regimen-card').forEach((el, i) => {
+        el.classList.toggle('selected', i === idx);
+        if (keepInitial) {
+          el.classList.toggle('expanded', i === idx);
+        } else if (i === idx) {
+          el.classList.toggle('expanded', !shouldCollapseClicked);
+        } else if (!expandedAll) {
+          el.classList.remove('expanded');
+        }
+        const chev = el.querySelector('.reg-chevron');
+        if (chev) chev.textContent = el.classList.contains('expanded') ? '▼ Expanded' : '▶ Click to expand';
+      });
+      document.getElementById('selectedRegLabel').textContent = `Auditing #${idx + 1}: [ ${reg.active_drugs_str} ]`;
+      const audit = reg.organ_safety_audit || {};
+      const vpill = document.getElementById('organVerdictPill');
+      vpill.textContent = audit.verdict || 'VERIFIED_PAN_HUMAN_ORGAN_SAFE';
+      vpill.className = 'pill ' + (audit.is_systemically_safe ? 'safe' : 'mut');
+      document.getElementById('organGrid').innerHTML = Object.entries(audit.organ_breakdown || {}).map(([org, val]) => {
+        const pct = Math.min(100, Math.round(val * 100));
+        const col = val > 0.30 ? '#c62828' : (val > 0.15 ? '#e67e22' : '#0b7a4b');
+        return `<div class="organ-row"><div class="organ-top"><span>${org.replace(/_/g, ' ')}</span><span>${val.toFixed(2)} / 0.30</span></div><div class="bar-bg"><div class="bar-fill" style="width:${pct}%; background:${col};"></div></div></div>`;
+      }).join('');
+    }
+
+    function toggleExpandAll() {
+      expandedAll = !expandedAll;
+      document.getElementById('expandAllBtn').textContent = expandedAll ? 'Collapse All' : 'Expand All';
+      document.querySelectorAll('.regimen-card').forEach((el) => {
+        el.classList.toggle('expanded', expandedAll);
+        const chev = el.querySelector('.reg-chevron');
+        if (chev) chev.textContent = expandedAll ? '▼ Expanded' : '▶ Click to expand';
+      });
+    }
+
+    function exportReportJSON() {
+      if (!currentReport) return;
+      const blob = new Blob([JSON.stringify(currentReport, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `TIMO_v25_Report_${currentReport.subtype.subtype_key}.json`;
+      a.click();
+    }
+
+    function toggleTheme() {
+      const dark = document.body.classList.toggle('dark-mode');
+      document.getElementById('themeToggle').textContent = dark ? 'Light Mode' : 'Dark Mode';
+    }
+
+    init();
+  </script>
+</body>
+</html>

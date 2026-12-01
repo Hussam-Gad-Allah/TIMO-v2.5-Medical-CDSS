@@ -1,0 +1,22 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "cml-blast-crisis-panel-01",
+        "status": "final",
+        "code": { "text": "BCR-ABL1 Kinase Domain Sequencing" },
+        "conclusion": "Detected Philadelphia t(9;22) BCR-ABL1 fusion with acquired ABL1 T315I gatekeeper resistance mutation and TP53 inactivation."
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": { "text": "BCR-ABL1 Mutation Status" },
+        "valueString": "BCR ABL1 p.T315I VAF=0.61; TP53 loss"
+      }
+    }
+  ]
+}
